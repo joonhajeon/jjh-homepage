@@ -2,13 +2,7 @@ import Hero from '@/components/Hero'
 import WhyMe from '@/components/WhyMe'
 import Curriculum from '@/components/Curriculum'
 import Books from '@/components/Books'
-import LectureCard from '@/components/LectureCard'
-import { getSupabase, isSupabaseConfigured } from '@/lib/supabase'
-import { Lecture } from '@/types'
-import { sampleLectures as allLectures } from '@/lib/lectures'
-import Link from 'next/link'
-
-const aiAdvisoryCount = allLectures.filter((l) => l.category === 'ai_advisory').length
+import CoachingHighlights from '@/components/CoachingHighlights'
 
 const vibeCodingCurriculum = {
   title: '바이브코딩 완성 과정',
@@ -111,26 +105,13 @@ const aiCoachingCurriculum = {
 
 const stats = [
   { num: '17년', label: '총 경력' },
-  { num: `${aiAdvisoryCount}+`, label: 'Executive AI 코칭' },
+  { num: '40+', label: 'AI 코칭·강의' },
   { num: '700+', label: '컨설팅·상담' },
   { num: '7개', label: '병원 현장 경험' },
   { num: '5개+', label: '주요 대학 강의' },
 ]
 
-export default async function HomePage() {
-  let lectures: Lecture[] = []
-
-  if (isSupabaseConfigured) {
-    const { data } = await getSupabase()
-      .from('lectures')
-      .select('*')
-      .order('date', { ascending: false })
-      .limit(3)
-    lectures = (data as Lecture[]) ?? []
-  } else {
-    lectures = [...allLectures].sort((a, b) => b.date.localeCompare(a.date)).slice(0, 3)
-  }
-
+export default function HomePage() {
   return (
     <>
       <Hero />
@@ -152,28 +133,9 @@ export default async function HomePage() {
 
       <Curriculum {...aiCoachingCurriculum} />
 
-      <Books />
+      <CoachingHighlights compact />
 
-      <section className="max-w-5xl mx-auto px-6 py-16 border-t border-stone-100">
-        <div className="flex items-end justify-between mb-8">
-          <div>
-            <p className="text-xs font-medium text-emerald-600 tracking-widest uppercase mb-2">Recent Work</p>
-            <h2 className="text-2xl font-bold text-stone-900 tracking-tight">최근 강의·컨설팅</h2>
-          </div>
-          <Link href="/projects" className="text-sm text-stone-500 hover:text-stone-900 transition-colors">
-            전체 보기 →
-          </Link>
-        </div>
-        {lectures.length > 0 ? (
-          <div className="flex flex-col gap-3">
-            {lectures.map((lecture) => (
-              <LectureCard key={lecture.id} lecture={lecture} />
-            ))}
-          </div>
-        ) : (
-          <p className="text-stone-400 text-sm">Supabase 연결 후 강의 이력이 표시됩니다.</p>
-        )}
-      </section>
+      <Books />
     </>
   )
 }
