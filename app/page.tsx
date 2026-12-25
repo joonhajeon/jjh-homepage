@@ -105,7 +105,7 @@ const aiCoachingCurriculum = {
 
 const stats = [
   { num: '17년', label: '총 경력' },
-  { num: '40+', label: 'AI 코칭·강의' },
+  { num: '50+', label: 'AI 코칭·강의' },
   { num: '700+', label: '컨설팅·상담' },
   { num: '7개', label: '병원 현장 경험' },
   { num: '5개+', label: '주요 대학 강의' },
