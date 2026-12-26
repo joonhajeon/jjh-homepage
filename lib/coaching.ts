@@ -2,7 +2,7 @@
 
 export const coachingStats = [
   { num: '50+', label: '코칭·강의 (회)' },
-  { num: '120+', label: '진행 시간' },
+  { num: '130+', label: '진행 시간' },
   { num: '1:1~그룹', label: '개인 코칭부터 기업·기관 교육까지' },
 ]
 
